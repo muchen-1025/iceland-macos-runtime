@@ -8,9 +8,10 @@ name: iceland-macos-runtime
 #     local kernel (CONFIG_XNU_OWNER_DATA_VOLUME_UUID = 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96)
 #   * owner trust cache (owner-trust.bundle)
 #   * NativeMetal GPU addon (gpuaddon.bin)
-# This workflow runs only that runtime preparation on GitHub's macOS 26 arm64 runner
-# and uploads the runtime directory as an artifact. It does not publish Apple binaries
-# in releases; the artifact is kept for 3 days only.
+# This workflow runs only that runtime preparation on GitHub's macOS 26 runner
+# (arm64 primary; Intel x64 as a capacity fallback) and uploads the runtime
+# directory as an artifact. It does not publish Apple binaries in releases;
+# the artifact is kept for 3 days only.
 #
 # Triggered by pushing to the default branch (main).
 
@@ -28,7 +29,15 @@ concurrency:
 
 jobs:
   runtime:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            suffix: arm64
+          - runner: macos-26-intel
+            suffix: intel
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     env:
       HOMEBREW_NO_AUTO_UPDATE: 1
@@ -73,6 +82,7 @@ jobs:
       - name: Select Xcode and install host tools
         run: |
           set -euo pipefail
+          echo "host arch: $(uname -m)"
           XCODE_DEV=""
           if [ -d "/Applications/Xcode_26.6.app/Contents/Developer" ]; then
             XCODE_DEV="/Applications/Xcode_26.6.app/Contents/Developer"
@@ -187,7 +197,7 @@ jobs:
       - name: Upload runtime outputs
         uses: actions/upload-artifact@v4
         with:
-          name: iceland-macos-runtime
+          name: iceland-macos-runtime-${{ matrix.suffix }}
           if-no-files-found: error
           retention-days: 3
           path: |
@@ -197,7 +207,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: iceland-macos-runtime-logs
+          name: iceland-macos-runtime-${{ matrix.suffix }}-logs
           if-no-files-found: ignore
           retention-days: 3
           path: |
