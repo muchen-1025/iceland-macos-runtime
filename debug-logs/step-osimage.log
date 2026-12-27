@@ -1,0 +1,48 @@
+== disk before OS image ==
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   206Gi    93Gi    69%    1.9M  979M    0%   /System/Volumes/Data
+/dev/disk2s5   320Gi   206Gi    93Gi    69%    1.9M  979M    0%   /System/Volumes/Data
+/dev/disk2s5   320Gi   206Gi    93Gi    69%    1.9M  979M    0%   /System/Volumes/Data
++ PYTHONPATH=scripts
++ python3 - /Users/runner/work/_temp/osimage-path.txt
+== ipsw: remote https://updates.cdn-apple.com/2026FallSeed/53df7654-4865-4259-8dae-30177b76f104/UniversalMac_27.3_26C5035r_Restore.ipsw
+== ipsw: extracting OS (141-22233-021.dmg.aea, 10880 MiB)
+== ipsw: OS - up to 64 parallel ranges - 8 MiB per range
+== ipsw: warning - bytes 6266290176-6274678783 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 8.8% - 960.0/10880.0 MiB - 96.0 MiB/s - elapsed 10s - ETA 103s
+== ipsw: warning - bytes 6299844608-6308233215 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6316621824-6325010431 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 6660554752-6668943359 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 7491026944-7499415551 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 23.7% - 2576.0/10880.0 MiB - 126.0 MiB/s - elapsed 20s - ETA 65s
+== ipsw: warning - bytes 8631877632-8640266239 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 9302966272-9311354879 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 38.2% - 4160.0/10880.0 MiB - 136.5 MiB/s - elapsed 30s - ETA 49s
+== ipsw: OS - 49.0% - 5336.0/10880.0 MiB - 131.6 MiB/s - elapsed 40s - ETA 42s
+== ipsw: OS - 59.3% - 6456.0/10880.0 MiB - 125.9 MiB/s - elapsed 51s - ETA 35s
+== ipsw: OS - 71.4% - 7768.0/10880.0 MiB - 126.1 MiB/s - elapsed 61s - ETA 24s
+== ipsw: warning - bytes 14201913344-14210301951 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 14579400704-14587789311 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 81.8% - 8896.0/10880.0 MiB - 124.1 MiB/s - elapsed 71s - ETA 15s
+== ipsw: warning - bytes 15233712128-15242100735 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 15527313408-15535702015 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 15552479232-15560867839 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 15560867840-15569256447 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: warning - bytes 15569256448-15577645055 - URLError: <urlopen error [Errno 55] No buffer space available> - retry 2/4 in 1s
+== ipsw: OS - 95.7% - 10408.0/10880.0 MiB - 127.4 MiB/s - elapsed 81s - ETA 3s
+== ipsw: OS - 100.0% - 10880.0/10880.0 MiB - 127.9 MiB/s - elapsed 85s - ETA 0s
+== ipsw: fetching the AEA key of 141-22233-021.dmg.aea
+== ipsw: decrypting 141-22233-021.dmg.aea
+++ cat /Users/runner/work/_temp/osimage-path.txt
++ OS_IMAGE=/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/ipsw/26C5035r/141-22233-021.dmg
++ test -f /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/ipsw/26C5035r/141-22233-021.dmg
++ echo os_image=/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/ipsw/26C5035r/141-22233-021.dmg
++ ls -lh /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/ipsw/26C5035r/141-22233-021.dmg
+-rw-r--r--  1 runner  staff    13G Dec 27 02:34 /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/ipsw/26C5035r/141-22233-021.dmg
++ echo '== disk after OS image =='
+== disk after OS image ==
++ df -h /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime /Users/runner /Users/runner/work/_temp
+Filesystem      Size    Used   Avail Capacity iused ifree %iused  Mounted on
+/dev/disk2s5   320Gi   230Gi    69Gi    77%    1.9M  725M    0%   /System/Volumes/Data
+/dev/disk2s5   320Gi   230Gi    69Gi    77%    1.9M  725M    0%   /System/Volumes/Data
+/dev/disk2s5   320Gi   230Gi    69Gi    77%    1.9M  725M    0%   /System/Volumes/Data

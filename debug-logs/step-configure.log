@@ -1,0 +1,6 @@
++ PYTHONPATH=scripts
++ python3 -
+== configuration iceland_macos_defconfig -> /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/.config
+== submodules /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU
+== tree /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree
+work: /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos

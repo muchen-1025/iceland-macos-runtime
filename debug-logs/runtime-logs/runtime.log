@@ -1,0 +1,110 @@
++ git init -q /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work fetch --depth=1 https://chromium.googlesource.com/external/gitlab.freedesktop.org/mesa/mesa 85fda3b36405bcaea8bffc64aa4f2651dc90770d
+From https://chromium.googlesource.com/external/gitlab.freedesktop.org/mesa/mesa
+ * branch            85fda3b36405bcaea8bffc64aa4f2651dc90770d -> FETCH_HEAD
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work checkout --detach FETCH_HEAD
+HEAD is now at 85fda3b freedreno/qrisc: Refactor section disassembly
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/freedreno-tools-nir.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/ir3-darwin-build-id.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/ir3-portable-asm-roundtrip.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/offline-adreno-compiler-probe.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-kmd.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-graphics-cache-feedback.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-empty-scissor.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-builtin-shader-pack.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-host-import-images.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-render-mode-for-attachment-memory.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-gmem-mutable-swap.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-current-queue-priorities.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-frame-diagnostics.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-transient-attachments-in-gmem.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-gmem-swap-trace.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-thread-render-mode.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-gmem-memory-side-swap.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-submit-cuts.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-render-mode-turns.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-keep-device-after-restart.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/ir3-fragment-consts-leave-pipeline-space.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-shaders-shared-across-pipeline-caches.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-sweep-retired-on-cache-miss.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-bo-finish-clears-under-lock.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-runtime-capabilities.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-timeline-wait-many.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-phase1-observation.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-opt-b1-dynamic-feedback-rp-reset.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-obs3-submit-manifest.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-opt-c-explicit-linear-exact-height.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-m47-sysmem-and-dontcare-fastpath.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-m48-impw-seed-skip-and-surface-gen.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-bo-cache-trim.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-m49-r21-and-abi-fixes.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/mesa-darwin-os-misc-sysctl.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/turnip-darwin-fence-watcher-qos.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/ir3-fuse-subgroup-reduce-clusters.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/ir3-opt-hoist-simplify-imul.patch
++ git -C /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-work apply /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/patches/mesa/ir3-dedup-preamble-slots.patch
++ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 -m venv /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-venv
++ /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-venv/bin/python -m pip install -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt
+Collecting meson==1.9.1 (from -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt (line 1))
+  Downloading meson-1.9.1-py3-none-any.whl.metadata (1.8 kB)
+Collecting Mako==1.3.10 (from -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt (line 2))
+  Downloading mako-1.3.10-py3-none-any.whl.metadata (2.9 kB)
+Collecting MarkupSafe==3.0.4 (from -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt (line 3))
+  Downloading markupsafe-3.0.4-cp313-cp313-macosx_11_0_arm64.whl.metadata (2.7 kB)
+Collecting packaging==25.0 (from -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt (line 4))
+  Downloading packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting PyYAML==6.0.3 (from -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt (line 5))
+  Downloading pyyaml-6.0.3-cp313-cp313-macosx_11_0_arm64.whl.metadata (2.4 kB)
+Collecting ply==3.11 (from -r /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/requirements-adreno-compiler.txt (line 6))
+  Downloading ply-3.11-py2.py3-none-any.whl.metadata (844 bytes)
+Downloading meson-1.9.1-py3-none-any.whl (1.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 31.3 MB/s  0:00:00
+Downloading mako-1.3.10-py3-none-any.whl (78 kB)
+Downloading markupsafe-3.0.4-cp313-cp313-macosx_11_0_arm64.whl (12 kB)
+Downloading packaging-25.0-py3-none-any.whl (66 kB)
+Downloading pyyaml-6.0.3-cp313-cp313-macosx_11_0_arm64.whl (173 kB)
+Downloading ply-3.11-py2.py3-none-any.whl (49 kB)
+Installing collected packages: ply, PyYAML, packaging, meson, MarkupSafe, Mako
+
+Successfully installed Mako-1.3.10 MarkupSafe-3.0.4 PyYAML-6.0.3 meson-1.9.1 packaging-25.0 ply-3.11
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-venv/bin/python -m pip install --upgrade pip
++ /Library/Frameworks/Python.framework/Versions/3.13/bin/python3 /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-turnip-darwin.py --target macos27 --configure-only
+Configure failed; see /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/.cache/mesa-tu-macos27-configure.log
+ "MESON_GET_DEFINE_DELIMITER_START"
+"6.0"
+"MESON_GET_DEFINE_DELIMITER_END"
+-----------
+Curses library: ['-lncurses']
+Curses header: ncurses.h
+Run-time dependency curses found: YES 6.0
+
+.cache/mesa-work/src/freedreno/vulkan/meson.build:147:20: ERROR: Include dir /Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/drivers/Adreno740 does not exist.
+
+::endgroup::
+
+[ERROR] Command exited with status 1
+"disk7" ejected.
+Traceback (most recent call last):
+  File "/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-boot-runtime.py", line 855, in <module>
+    main()
+    ~~~~^^
+  File "/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-boot-runtime.py", line 497, in main
+    plugin = (build_native_plugin(request['target'], pagesize=pagesize)
+              ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-boot-runtime.py", line 136, in build_native_plugin
+    script('build-native-metal-plugin.py', '--target', target,
+    ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+           '--out', out_dir / 'NativeAdrenoMetal.bundle', '--pagesize', str(pagesize))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-boot-runtime.py", line 32, in script
+    run(sys.executable, ROOT / 'scripts' / name, *args, **kwargs)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-boot-runtime.py", line 28, in run
+    subprocess.run([str(part) for part in command], check=True, **kwargs)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/Library/Frameworks/Python.framework/Versions/3.13/bin/python3', '/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/scripts/build-native-metal-plugin.py', '--target', 'macos27', '--out', '/Users/runner/work/iceland-macos-runtime/iceland-macos-runtime/src/UniXNU/out/iceland/macos-27.3-26C5035r/iceland_macos/tree/build/native-metal-plugin-macos27/NativeAdrenoMetal.bundle', '--pagesize', '4096']' returned non-zero exit status 1.
