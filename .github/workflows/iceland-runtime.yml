@@ -1,0 +1,204 @@
+name: iceland-macos-runtime
+
+# OnePlus Pad 3 Pro (OPD2513 / iceland) macOS 27.3 (26C5035r) — macOS-only runtime stage.
+#
+# The Linux build already produced kernel.macho, the EFI package and SILICIUM_UEFI.fd.
+# What is still missing there is macOS tooling (hdiutil / APFS / Xcode / codesign):
+#   * APFS Data seed (data.dbr), created with the Data volume UUID compiled into the
+#     local kernel (CONFIG_XNU_OWNER_DATA_VOLUME_UUID = 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96)
+#   * owner trust cache (owner-trust.bundle)
+#   * NativeMetal GPU addon (gpuaddon.bin)
+# This workflow runs only that runtime preparation on GitHub's macOS 26 arm64 runner
+# and uploads the runtime directory as an artifact. It does not publish Apple binaries
+# in releases; the artifact is kept for 3 days only.
+#
+# Triggered by pushing to the default branch (main).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: iceland-macos-runtime-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  runtime:
+    runs-on: macos-26
+    timeout-minutes: 240
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: 1
+      HOMEBREW_NO_INSTALL_CLEANUP: 1
+      HOMEBREW_NO_ENV_HINTS: 1
+
+    steps:
+      - name: Check out pinned UniXNU core
+        uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU
+          ref: ef97191f9624513d043f72de91f778d8e3f4f3d3
+          path: src/UniXNU
+          submodules: recursive
+
+      - name: Check out pinned device repository
+        uses: actions/checkout@v4
+        with:
+          repository: UniXNU/UniXNU-iceland
+          ref: ed9dc17c91cfc994d755c8bc76c2de70aed3c20d
+          path: src/UniXNU-iceland
+
+      - name: Check out pinned sm8850 SoC feed
+        uses: actions/checkout@v4
+        with:
+          repository: Sunshineix/UniXNU-sm8850-common
+          ref: 01dc053d5bc4a8590b4f66a65761bbb998de8066
+          path: src/UniXNU-sm8850-common
+
+      - name: Check out pinned NativeMetal
+        uses: actions/checkout@v4
+        with:
+          repository: UniXNU/NativeMetal
+          ref: 13fdbead63070f54d7f0a95dfbbac80874fc1c81
+          path: src/NativeMetal
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Select Xcode and install host tools
+        run: |
+          set -euo pipefail
+          XCODE_DEV=""
+          if [ -d "/Applications/Xcode_26.6.app/Contents/Developer" ]; then
+            XCODE_DEV="/Applications/Xcode_26.6.app/Contents/Developer"
+          else
+            LATEST_26=$(ls -d /Applications/Xcode_26.*.app 2>/dev/null | sort -V | tail -n 1 || true)
+            if [ -n "$LATEST_26" ] && [ -d "$LATEST_26/Contents/Developer" ]; then
+              XCODE_DEV="$LATEST_26/Contents/Developer"
+            elif [ -d "/Applications/Xcode.app/Contents/Developer" ]; then
+              XCODE_DEV="/Applications/Xcode.app/Contents/Developer"
+            fi
+          fi
+          [ -n "$XCODE_DEV" ] || { echo "No usable Xcode installation found under /Applications" >&2; exit 1; }
+          echo "DEVELOPER_DIR=$XCODE_DEV" >> "$GITHUB_ENV"
+          DEVELOPER_DIR="$XCODE_DEV" xcodebuild -version
+          DEVELOPER_DIR="$XCODE_DEV" xcrun --sdk iphoneos --show-sdk-version
+
+          brew install dtc llvm lld cmake mtools ninja bison pkgconf rustup blacktop/tap/ipsw unifdef zstd openssl@3 glslang
+          LLVM_PREFIX=$(brew --prefix llvm)
+          LLD_PREFIX=$(brew --prefix lld)
+          BISON_PREFIX=$(brew --prefix bison)
+          {
+            echo "$HOME/.cargo/bin"
+            echo "$BISON_PREFIX/bin"
+          } >> "$GITHUB_PATH"
+
+          TOOLCHAIN_DIR="$(pwd)/uefi-toolchain"
+          mkdir -p "$TOOLCHAIN_DIR"
+          for name in clang llvm-lib llvm-rc llvm-nm llvm-objcopy; do
+            ln -sf "$LLVM_PREFIX/bin/$name" "$TOOLCHAIN_DIR/$name"
+          done
+          ln -sf "$LLD_PREFIX/bin/lld-link" "$TOOLCHAIN_DIR/lld-link"
+
+          {
+            echo "CLANG_BIN=$TOOLCHAIN_DIR/"
+            echo "UNIXNU_DEVICE=$GITHUB_WORKSPACE/src/UniXNU-iceland"
+            echo "NATIVE_METAL_DIR=$GITHUB_WORKSPACE/src/NativeMetal"
+            echo "UNIXNU_NATIVEMETAL_DIR=$GITHUB_WORKSPACE/src/NativeMetal"
+          } >> "$GITHUB_ENV"
+
+          rustup toolchain install stable --profile minimal --component rust-src
+          rustup default stable
+
+          for t in clang xcodebuild make git ninja cmake dtc fdtget fdtput aea compression_tool mformat mcopy ipsw codesign zstd; do
+            command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
+          done
+
+      - name: Configure sources and assemble the tree
+        id: configure
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/src/UniXNU"
+          ./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland --os macos-27
+          ./unixnu fetch --os macos-27
+          ./unixnu tree --os macos-27
+          ./unixnu status --json --os macos-27 | python3 -c "import sys,json; print('work=' + json.load(sys.stdin)['output'])" >> "$GITHUB_OUTPUT"
+
+      - name: Download and decrypt the macOS OS image
+        id: osimage
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/src/UniXNU"
+          OS_IMAGE=$(PYTHONPATH=scripts python3 - <<'PY'
+          from unixnu.cli import parser
+          from unixnu.config import Context
+          from unixnu.ipsw import Ipsw
+          args = parser().parse_args(['build', 'payload', '--os', 'macos-27'])
+          ctx = Context(args)
+          print(Ipsw(ctx).disk_image('OS'))
+          PY
+          )
+          echo "os_image=$OS_IMAGE" >> "$GITHUB_OUTPUT"
+
+      - name: Create the APFS Data seed with the fixed UUID
+        env:
+          OS_IMAGE: ${{ steps.osimage.outputs.os_image }}
+          WORK: ${{ steps.configure.outputs.work }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$WORK/runtime"
+          printf '{"name":"unixnu","password":"password"}\n' > /tmp/iceland-seed-user.json
+          chmod 600 /tmp/iceland-seed-user.json
+          PYTHON_BIN="$(command -v python3)"
+          sudo "$PYTHON_BIN" "$WORK/tree/scripts/make-macos-data-seed.py" \
+            "$OS_IMAGE" "$WORK/runtime/data.dbr" \
+            --gib 128 --skip-setup --user-stdin --auto-login \
+            --volume-uuid 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96 \
+            < /tmp/iceland-seed-user.json
+          rm -f /tmp/iceland-seed-user.json
+          sudo chown "$(id -u):$(id -g)" "$WORK/runtime/data.dbr"
+          ls -lh "$WORK/runtime/data.dbr"
+
+      - name: Build owner trust cache and NativeMetal GPU addon
+        env:
+          WORK: ${{ steps.configure.outputs.work }}
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/src/UniXNU"
+          PYTHONPATH=scripts python3 - <<'PY'
+          from unixnu.cli import parser
+          from unixnu.config import Context
+          from unixnu import runtime
+          args = parser().parse_args(['build', 'payload', '--os', 'macos-27'])
+          ctx = Context(args)
+          runtime.prepare(ctx)
+          out = ctx.work / 'runtime'
+          print('generated:', (out / 'generated.json').read_text())
+          print('inputs:', (out / 'inputs.json').read_text())
+          PY
+
+      - name: Upload runtime outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: iceland-macos-runtime
+          if-no-files-found: error
+          retention-days: 3
+          path: |
+            ${{ steps.configure.outputs.work }}/runtime/*
+
+      - name: Upload runtime logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iceland-macos-runtime-logs
+          if-no-files-found: ignore
+          retention-days: 3
+          path: |
+            ${{ steps.configure.outputs.work }}/logs/runtime*.log
