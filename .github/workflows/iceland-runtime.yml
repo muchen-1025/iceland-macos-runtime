@@ -20,7 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: iceland-macos-runtime-${{ github.run_id }}
@@ -143,11 +143,38 @@ jobs:
           {
             cd "$GITHUB_WORKSPACE/src/UniXNU"
             set -x
-            ./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland --os macos-27
-            ./unixnu fetch --os macos-27
-            ./unixnu tree --os macos-27
-            ./unixnu status --json --os macos-27 | python3 -c "import sys,json; print('work=' + json.load(sys.stdin)['output'])" >> "$GITHUB_OUTPUT"
+            PYTHONPATH=scripts python3 - <<'PY'
+          import os
+          from unixnu.cli import parser, cmd_defconfig, prepare
+          from unixnu.config import Context
+          args = parser().parse_args(['defconfig', 'iceland_macos_defconfig', '--os', 'macos-27'])
+          ctx = Context(args)
+          cmd_defconfig(ctx)
+          prepare(ctx, ('payload',))
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              out.write(f'work={ctx.work}\n')
+          print('work:', ctx.work, flush=True)
+          PY
           } 2>&1 | tee "$LOG"
+
+      - name: Check out workflow repository for failure log
+        if: failure()
+        uses: actions/checkout@v4
+        with:
+          path: meta
+
+      - name: Publish configure failure log
+        if: failure()
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/meta"
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git checkout -B debug-log
+          if [ -f "$RUNNER_TEMP/step-configure.log" ]; then cp "$RUNNER_TEMP/step-configure.log" debug-configure.log; else echo "no step-configure log" > debug-configure.log; fi
+          git add debug-configure.log
+          git commit -m "Debug configure failure (run $GITHUB_RUN_ID)" || true
+          git push -f origin debug-log
 
       - name: Download and decrypt the macOS OS image
         id: osimage
