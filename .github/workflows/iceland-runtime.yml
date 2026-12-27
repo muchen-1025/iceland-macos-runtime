@@ -180,8 +180,14 @@ jobs:
         id: osimage
         run: |
           set -euo pipefail
-          cd "$GITHUB_WORKSPACE/src/UniXNU"
-          OS_IMAGE=$(PYTHONPATH=scripts python3 - <<'PY'
+          LOG="$RUNNER_TEMP/step-osimage.log"
+          trap 'rc=$?; if [ "$rc" -ne 0 ]; then tail -n 80 "$LOG" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi' EXIT
+          {
+            cd "$GITHUB_WORKSPACE/src/UniXNU"
+            echo "== disk before OS image =="
+            df -h "$GITHUB_WORKSPACE" "$HOME" "$RUNNER_TEMP" || true
+            set -x
+            OS_IMAGE=$(PYTHONPATH=scripts python3 - <<'PY'
           from unixnu.cli import parser
           from unixnu.config import Context
           from unixnu.ipsw import Ipsw
@@ -189,8 +195,11 @@ jobs:
           ctx = Context(args)
           print(Ipsw(ctx).disk_image('OS'))
           PY
-          )
-          echo "os_image=$OS_IMAGE" >> "$GITHUB_OUTPUT"
+            )
+            echo "os_image=$OS_IMAGE" >> "$GITHUB_OUTPUT"
+            echo "== disk after OS image =="
+            df -h "$GITHUB_WORKSPACE" "$HOME" "$RUNNER_TEMP" || true
+          } 2>&1 | tee "$LOG"
 
       - name: Create the APFS Data seed with the fixed UUID
         env:
@@ -247,3 +256,25 @@ jobs:
           retention-days: 3
           path: |
             ${{ steps.configure.outputs.work }}/logs/runtime*.log
+
+      - name: Check out workflow repository for late failure log
+        if: failure()
+        uses: actions/checkout@v4
+        with:
+          path: meta-late
+
+      - name: Publish late failure logs
+        if: failure()
+        run: |
+          set -euo pipefail
+          cd "$GITHUB_WORKSPACE/meta-late"
+          git config user.name github-actions
+          git config user.email actions@github.com
+          git checkout -B debug-log
+          mkdir -p debug-logs
+          cp "$RUNNER_TEMP"/step-*.log debug-logs/ 2>/dev/null || true
+          if [ -d "${{ steps.configure.outputs.work }}/logs" ]; then cp -r "${{ steps.configure.outputs.work }}/logs" debug-logs/runtime-logs 2>/dev/null || true; fi
+          echo "captured files:"; find debug-logs -maxdepth 2 -type f -print || true
+          git add -A debug-logs
+          git commit -m "Debug late failure logs (run $GITHUB_RUN_ID)" || true
+          git push -f origin debug-log
