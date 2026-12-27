@@ -1,0 +1,28 @@
+name: publish-runtime-artifact
+
+on:
+  push:
+    branches: [publish-artifact]
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download runtime artifact from run 7
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out
+          gh run download 52046033248 --repo "${{ github.repository }}" -n iceland-macos-runtime-arm64 -D out
+          find out -maxdepth 4 -type f -printf '%p %s bytes\n'
+          cd out && zip -r ../iceland-macos-runtime-arm64.zip .
+          ls -lh ../iceland-macos-runtime-arm64.zip
+      - name: Publish runtime zip as release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create runtime-run7-52046033248 iceland-macos-runtime-arm64.zip --repo "${{ github.repository }}" --title "Runtime run 7" --notes "Temporary runtime outputs for local payload build"
