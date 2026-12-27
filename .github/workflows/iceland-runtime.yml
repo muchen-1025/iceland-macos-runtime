@@ -8,10 +8,9 @@ name: iceland-macos-runtime
 #     local kernel (CONFIG_XNU_OWNER_DATA_VOLUME_UUID = 0D5A03BA-A045-4978-B6C0-F38FEBD8EC96)
 #   * owner trust cache (owner-trust.bundle)
 #   * NativeMetal GPU addon (gpuaddon.bin)
-# This workflow runs only that runtime preparation on GitHub's macOS 26 runner
-# (arm64 primary; Intel x64 as a capacity fallback) and uploads the runtime
-# directory as an artifact. It does not publish Apple binaries in releases;
-# the artifact is kept for 3 days only.
+# This workflow runs only that runtime preparation on GitHub's macOS 26 arm64 runner
+# and uploads the runtime directory as an artifact. It does not publish Apple binaries
+# in releases; the artifact is kept for 3 days only.
 #
 # Triggered by pushing to the default branch (main).
 
@@ -24,7 +23,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: iceland-macos-runtime-${{ github.ref }}
+  group: iceland-macos-runtime-${{ github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -35,8 +34,6 @@ jobs:
         include:
           - runner: macos-26
             suffix: arm64
-          - runner: macos-26-intel
-            suffix: intel
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 240
     env:
@@ -103,9 +100,15 @@ jobs:
           LLVM_PREFIX=$(brew --prefix llvm)
           LLD_PREFIX=$(brew --prefix lld)
           BISON_PREFIX=$(brew --prefix bison)
+          UNIFDEF_PREFIX=$(brew --prefix unifdef)
+          RUSTUP_PREFIX=$(brew --prefix rustup 2>/dev/null || true)
           {
             echo "$HOME/.cargo/bin"
             echo "$BISON_PREFIX/bin"
+            echo "$UNIFDEF_PREFIX/bin"
+            if [ -n "$RUSTUP_PREFIX" ] && [ -d "$RUSTUP_PREFIX/bin" ]; then
+              echo "$RUSTUP_PREFIX/bin"
+            fi
           } >> "$GITHUB_PATH"
 
           TOOLCHAIN_DIR="$(pwd)/uefi-toolchain"
@@ -125,7 +128,7 @@ jobs:
           rustup toolchain install stable --profile minimal --component rust-src
           rustup default stable
 
-          for t in clang xcodebuild make git ninja cmake dtc fdtget fdtput aea compression_tool mformat mcopy ipsw codesign zstd; do
+          for t in clang xcodebuild make git ninja cmake dtc fdtget fdtput aea compression_tool mformat mcopy ipsw codesign zstd unifdef pkg-config; do
             command -v "$t" >/dev/null || { echo "missing tool: $t"; exit 1; }
           done
 
@@ -135,11 +138,16 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          cd "$GITHUB_WORKSPACE/src/UniXNU"
-          ./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland --os macos-27
-          ./unixnu fetch --os macos-27
-          ./unixnu tree --os macos-27
-          ./unixnu status --json --os macos-27 | python3 -c "import sys,json; print('work=' + json.load(sys.stdin)['output'])" >> "$GITHUB_OUTPUT"
+          LOG="$RUNNER_TEMP/step-configure.log"
+          trap 'rc=$?; if [ "$rc" -ne 0 ]; then echo "Configure step failed (exit $rc)" >> "$GITHUB_STEP_SUMMARY"; tail -n 80 "$LOG" >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true; fi' EXIT
+          {
+            cd "$GITHUB_WORKSPACE/src/UniXNU"
+            set -x
+            ./unixnu defconfig iceland_macos_defconfig -D ../UniXNU-iceland --os macos-27
+            ./unixnu fetch --os macos-27
+            ./unixnu tree --os macos-27
+            ./unixnu status --json --os macos-27 | python3 -c "import sys,json; print('work=' + json.load(sys.stdin)['output'])" >> "$GITHUB_OUTPUT"
+          } 2>&1 | tee "$LOG"
 
       - name: Download and decrypt the macOS OS image
         id: osimage
