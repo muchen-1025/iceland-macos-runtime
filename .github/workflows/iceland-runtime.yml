@@ -79,7 +79,6 @@ jobs:
       - name: Select Xcode and install host tools
         run: |
           set -euo pipefail
-          echo "host arch: $(uname -m)"
           XCODE_DEV=""
           if [ -d "/Applications/Xcode_26.6.app/Contents/Developer" ]; then
             XCODE_DEV="/Applications/Xcode_26.6.app/Contents/Developer"
@@ -186,17 +185,24 @@ jobs:
             cd "$GITHUB_WORKSPACE/src/UniXNU"
             echo "== disk before OS image =="
             df -h "$GITHUB_WORKSPACE" "$HOME" "$RUNNER_TEMP" || true
+            OS_IMAGE_FILE="$RUNNER_TEMP/osimage-path.txt"
+            rm -f "$OS_IMAGE_FILE"
             set -x
-            OS_IMAGE=$(PYTHONPATH=scripts python3 - <<'PY'
+            PYTHONPATH=scripts python3 - "$OS_IMAGE_FILE" <<'PY'
+          import sys
           from unixnu.cli import parser
           from unixnu.config import Context
           from unixnu.ipsw import Ipsw
           args = parser().parse_args(['build', 'payload', '--os', 'macos-27'])
           ctx = Context(args)
-          print(Ipsw(ctx).disk_image('OS'))
+          path = Ipsw(ctx).disk_image('OS')
+          with open(sys.argv[1], 'w') as out:
+              out.write(str(path) + '\n')
           PY
-            )
+            OS_IMAGE="$(cat "$OS_IMAGE_FILE")"
+            test -f "$OS_IMAGE"
             echo "os_image=$OS_IMAGE" >> "$GITHUB_OUTPUT"
+            ls -lh "$OS_IMAGE"
             echo "== disk after OS image =="
             df -h "$GITHUB_WORKSPACE" "$HOME" "$RUNNER_TEMP" || true
           } 2>&1 | tee "$LOG"
@@ -274,7 +280,7 @@ jobs:
           mkdir -p debug-logs
           cp "$RUNNER_TEMP"/step-*.log debug-logs/ 2>/dev/null || true
           if [ -d "${{ steps.configure.outputs.work }}/logs" ]; then cp -r "${{ steps.configure.outputs.work }}/logs" debug-logs/runtime-logs 2>/dev/null || true; fi
-          echo "captured files:"; find debug-logs -maxdepth 2 -type f -print || true
+          echo "captured files:"; find debug-logs -type f -maxdepth 2 -print || true
           git add -A debug-logs
           git commit -m "Debug late failure logs (run $GITHUB_RUN_ID)" || true
           git push -f origin debug-log
