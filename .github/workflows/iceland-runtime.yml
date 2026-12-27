@@ -144,12 +144,25 @@ jobs:
             set -x
             PYTHONPATH=scripts python3 - <<'PY'
           import os
+          from pathlib import Path
           from unixnu.cli import parser, cmd_defconfig, prepare
           from unixnu.config import Context
           args = parser().parse_args(['defconfig', 'iceland_macos_defconfig', '--os', 'macos-27'])
           ctx = Context(args)
           cmd_defconfig(ctx)
           prepare(ctx, ('payload',))
+          gateway = Path(os.environ['GITHUB_WORKSPACE'])
+          tree = Path(ctx.work) / 'tree'
+          for name, src in (
+              ('drivers/Adreno740', gateway / 'src/UniXNU/drivers/Adreno740'),
+              ('drivers/AdrenoMetal', gateway / 'src/UniXNU/drivers/AdrenoMetal'),
+              ('drivers/NativeMetal', gateway / 'src/NativeMetal'),
+              ('profiles', gateway / 'src/UniXNU/profiles'),
+          ):
+              link = tree / name
+              if not link.exists() and not link.is_symlink():
+                  link.symlink_to(src)
+              print('runtime link:', link, '->', src, flush=True)
           with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
               out.write(f'work={ctx.work}\n')
           print('work:', ctx.work, flush=True)
